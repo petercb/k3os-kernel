@@ -13,12 +13,15 @@
     - ✅ unit_testing_guideline.md
     - ✅ tasks.md
     - ✅ Final Review
-- **[TASK-002] Bash to Taskfile conversion**: Migrating build and test logic from `build.sh` and `test-kernel.sh` to a unified `Taskfile.yml`.
+
 
 ## Pending
-- [TASK-XXX] Transition to Dev Containers extension (replacing `localbuildenv.sh`).
 - [TASK-003] Add support for RPi 5
 - [TASK-004] Add support for Rock 4/5
+
+## Cancelled
+- **[TASK-002] Bash to Taskfile conversion**: Migrating build and test logic from `build.sh` and `test-kernel.sh` to a unified `Taskfile.yml`.
+- [TASK-XXX] Transition to Dev Containers extension (replacing `localbuildenv.sh`).
 
 ## Known Issues
 - None (TASK-007 resolved build log noise).
@@ -28,4 +31,3 @@
 - **2026-04-27** — Initialized PROJECT_ONBOARDING_MODE to establish engineering rigor for the Linux 7.0 update.
 
 ## Next Steps
-- Begin [TASK-002] Bash to Taskfile migration.
