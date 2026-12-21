@@ -4624,7 +4624,7 @@ CONFIG_HID_NTI                                  policy<{'amd64': 'n', 'arm64': '
 CONFIG_HID_NTRIG                                policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_HID_NVIDIA_SHIELD                        policy<{'amd64': '-', 'arm64': '-'}>
 CONFIG_HID_ORTEK                                policy<{'amd64': 'n', 'arm64': 'n'}>
-CONFIG_HID_OXP                                  policy<{'amd64': 'm', 'arm64': '-'}>
+CONFIG_HID_OXP                                  policy<{'amd64': 'n', 'arm64': '-'}>
 CONFIG_HID_PANTHERLORD                          policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_HID_PENMOUNT                             policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_HID_PETALYNX                             policy<{'amd64': 'n', 'arm64': 'n'}>
@@ -12552,6 +12552,7 @@ CONFIG_UNISYS_VISORBUS                          policy<{'amd64': '-'}>
 CONFIG_UNISYS_VISORHBA                          policy<{'amd64': '-'}>
 CONFIG_UNISYS_VISORINPUT                        policy<{'amd64': '-'}>
 CONFIG_UNISYS_VISORNIC                          policy<{'amd64': '-'}>
+CONFIG_UNIWILL_LAPTOP                           policy<{'amd64': 'n', 'arm64': '-'}>
 CONFIG_UNIXWARE_DISKLABEL                       policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_UNIX_DIAG                                policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_UNWINDER_GUESS                           policy<{'amd64': '-'}>
