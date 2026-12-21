@@ -67,10 +67,10 @@ version matches (or is close to) the one you are upgrading to.
 ## Step 3: Initial validation run
 
 ```bash
-devcontainer exec --workspace-folder . env NONINTERACTIVE=1 /validate-annotations.sh
+devcontainer exec --workspace-folder . /validate-annotations.sh
 ```
 
-Inside the devcontainer shell this is just `NONINTERACTIVE=1 /validate-annotations.sh`.
+Inside the devcontainer shell this is just `/validate-annotations.sh`.
 
 - Exit 0: annotations are clean. Done.
 - Non-zero: the full output is printed. Look for `check-config:` lines (the
@@ -82,8 +82,13 @@ Notes on the script's behaviour:
   the image, and writes the result back to
   `overlay/debian.k3os/config/annotations` after every run (compiler-specific
   entries removed). Review the result with `git diff`.
-- `NONINTERACTIVE=1` answers every Kconfig prompt with its default. If a
-  non-default value is wanted, set it in the annotations instead.
+- The run never prompts and never reads standard input (upstream
+  `updateconfigs` is non-interactive), so it works without a TTY.
+  `NONINTERACTIVE=1` is still accepted but has no effect. If a non-default
+  value is wanted, set it in the annotations.
+- It ends with a summary of what the run changed in the annotations file
+  (symbols added, removed or modified, or "none"), also when it fails. Edits you
+  made before the run are not in that summary; use `git diff` for those.
 - Differences in `CONFIG_CC_CAN_LINK*`, `CONFIG_CC_VERSION_TEXT`,
   `CONFIG_CC_HAS_MARCH_NATIVE` and `CONFIG_X86_NATIVE_CPU` depend on the host
   toolchain, not on the annotations. If they are the only differences the

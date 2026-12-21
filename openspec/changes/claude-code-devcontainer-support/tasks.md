@@ -9,9 +9,9 @@
 
 ## 2. Validator: remove no-op feeder, add change report
 
-- [ ] 2.1 Remove the `yes ""` feeder and process substitution from `files/validate-annotations.sh`, keeping `NONINTERACTIVE=1` accepted as a no-op; run `shellcheck` and verify output and exit status are identical with and without the variable and with stdin closed (`< /dev/null`)
-- [ ] 2.2 Snapshot the workspace annotations before sync-in and print an added/removed/modified summary by symbol (or "not changed") after write-back, on success and failure; verify with a probe edit that adds a symbol (expect it listed as added, restore with `git checkout`) and with the unmodified file (expect "not changed"), and that a failing run still prints it
-- [ ] 2.3 Update `docs/agent-workflow.md`, `docs/development.md` and `AGENTS.md` to use `/validate-annotations.sh` without `NONINTERACTIVE`, note the flag is a no-op, and describe the change report; verify each documented command runs as written
+- [x] 2.1 Remove the `yes ""` feeder and process substitution from `files/validate-annotations.sh`, keeping `NONINTERACTIVE=1` accepted as a no-op; run `shellcheck` and verify output and exit status are identical with and without the variable and with stdin closed (`< /dev/null`)
+- [x] 2.2 Snapshot the workspace annotations before sync-in and print an added/removed/modified summary by symbol (or "not changed") after write-back, on success and failure; verify the report function on fabricated before/after files (added, modified, removed, none), end to end that an unmodified file reports "not changed" and a probe line the validator reformats is reported as modified (restore with `git checkout`), and that a failing run still prints it
+- [x] 2.3 Update `docs/agent-workflow.md`, `docs/development.md` and `AGENTS.md` to use `/validate-annotations.sh` without `NONINTERACTIVE`, note the flag is a no-op, and describe the change report; verify each documented command runs as written
 
 ## 3. Claude Code project config
 

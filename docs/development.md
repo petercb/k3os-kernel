@@ -49,17 +49,18 @@ kernel version, the Dockerfile, or `files/validate-annotations.sh`.
 In a terminal inside the container:
 
 ```bash
-NONINTERACTIVE=1 /validate-annotations.sh
+/validate-annotations.sh
 ```
 
 - Edit `overlay/debian.k3os/config/annotations` in the editor and re-run.
 - The script validates your workspace copy and writes the result back to the
-  same file, so review changes with `git diff`.
+  same file, so review changes with `git diff`. After every run it also prints
+  which symbols the run added, removed or modified (or that nothing changed).
 - Exit 0 means clean. Non-zero means the printed `check-config:` / `ERROR:` lines
   say what to fix. Compiler-dependent symbols (`CONFIG_CC_CAN_LINK*` and a few
   others) are ignored; see agent-workflow.md.
-- `NONINTERACTIVE=1` answers Kconfig prompts with defaults. Omit it to answer
-  prompts yourself.
+- The update run never prompts and does not read standard input, so no flag is
+  needed. `NONINTERACTIVE=1` is still accepted but has no effect.
 
 ## Interactive config editing
 
