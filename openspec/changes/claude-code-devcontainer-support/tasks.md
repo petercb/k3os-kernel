@@ -2,10 +2,10 @@
 
 ## 1. Claude Code in the devcontainer
 
-- [ ] 1.1 Add the `ghcr.io/anthropics/devcontainer-features/claude-code:1.0` feature to `.devcontainer/devcontainer.json` and run `devcontainer up --workspace-folder . --remove-existing-container`; verify the build succeeds without a buildx bake error and `devcontainer exec --workspace-folder . claude --version` exits 0
-- [ ] 1.2 Only if 1.1 fails: add a thin `.devcontainer/Dockerfile` (`FROM k3os-kernel-configmod:devcontainer` plus the official Claude Code install) and reference it from `devcontainer.json`; verify `claude --version` works and record the reason in design.md. If 1.1 passes, mark this task done noting it was not needed
-- [ ] 1.3 Add the per-project named volume at `/root/.claude` and `CLAUDE_CONFIG_DIR=/root/.claude` to `devcontainer.json`; verify a marker file written under `/root/.claude` survives `--remove-existing-container` and `~/.claude.json` is inside the volume
-- [ ] 1.4 Verify existing behavior is unchanged: container starts idle (no `/validate-annotations.sh` process), opens in `/root/project`, `git status` works, and `/validate-annotations.sh` still exits 0
+- [x] 1.1 Add the `ghcr.io/anthropics/devcontainer-features/claude-code:1.0` feature (plus the `ghcr.io/devcontainers/features/node:1` feature it needs) to `.devcontainer/devcontainer.json` and run `devcontainer up --workspace-folder . --remove-existing-container`; verify the build succeeds without a buildx bake error and `devcontainer exec --workspace-folder . claude --version` exits 0
+- [x] 1.2 (not needed: 1.1 passed with the Node.js feature) Only if 1.1 fails: add a thin `.devcontainer/Dockerfile` (`FROM k3os-kernel-configmod:devcontainer` plus the official Claude Code install) and reference it from `devcontainer.json`; verify `claude --version` works and record the reason in design.md. If 1.1 passes, mark this task done noting it was not needed
+- [x] 1.3 Add the per-project named volume at `/root/.claude` and `CLAUDE_CONFIG_DIR=/root/.claude` to `devcontainer.json`; verify a marker file written under `/root/.claude` survives `--remove-existing-container` and `~/.claude.json` is inside the volume
+- [x] 1.4 Verify existing behavior is unchanged: container starts idle (no `/validate-annotations.sh` process), opens in `/root/project`, `git status` works, and `/validate-annotations.sh` still exits 0
 
 ## 2. Validator: remove no-op feeder, add change report
 
