@@ -62,6 +62,36 @@ In a terminal inside the container:
 - The update run never prompts and does not read standard input, so no flag is
   needed. `NONINTERACTIVE=1` is still accepted but has no effect.
 
+## Using Claude Code in the container
+
+The devcontainer installs the Claude Code CLI (via the official devcontainer
+feature, plus the Node.js feature it needs). In a terminal inside the container:
+
+```bash
+claude
+```
+
+- **Sign in once.** The first run asks you to log in. Claude's state lives in
+  `/root/.claude` (`CLAUDE_CONFIG_DIR`), which is a per-project Docker volume
+  named `<project folder>-claude-config`, so the login survives container
+  rebuilds. It holds your credentials; remove it with
+  `docker volume rm k3os-kernel-claude-config` (with the container stopped) to
+  sign out everywhere.
+- **Permissions.** `.claude/settings.json` is committed. Without prompting it
+  allows `/validate-annotations.sh` (also through `devcontainer exec`),
+  `devcontainer up`, `scripts/fetch-reference-configs.sh`,
+  `scripts/upgrade-kernel.sh` and read-only git (`status`, `diff`, `log`,
+  `show`). It asks before `git push` and refuses force pushes and reading
+  `.env` files. These are guardrails, not a security boundary; the container
+  holds no git credentials. Personal overrides go in
+  `.claude/settings.local.json`, which git ignores.
+- **Kernel upgrades.** `/kernel-upgrade <kernel_version> <ubuntu_build>
+  <ubuntu_name> <abi_version> <siderolabs-ref>` runs the procedure in
+  [agent-workflow.md](agent-workflow.md) and ends with a list of decisions that
+  need human review. It only runs when you invoke it. The version bump and the
+  container rebuild need `yq` and Docker, so start the session from a host
+  terminal (`claude` in the repository), not inside the container.
+
 ## Interactive config editing
 
 The `editconfigs` TUI needs a real terminal and is **not** run in the

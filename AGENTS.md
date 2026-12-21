@@ -23,6 +23,7 @@ scripts/upgrade-kernel.sh <kernel_version> <ubuntu_build> <ubuntu_name> <abi_ver
 scripts/fetch-reference-configs.sh <siderolabs-ref>   # -> tmp/ref-config-{amd64,arm64}
 ```
 
+- Claude Code runs in the devcontainer too (permissions in `.claude/settings.json`). The user-invoked skill `/kernel-upgrade` runs the upgrade workflow; see "Using Claude Code in the container" in `docs/development.md`.
 - Validation reads and rewrites `overlay/debian.k3os/config/annotations` in place; review with `git diff`. Never commit `CONFIG_CC_*` entries.
 - `./kernel-config.sh edit` (interactive TUI) must run from a host terminal, not the devcontainer.
 - Full kernel builds (`./local-build.sh`) run on the host, not in the devcontainer.

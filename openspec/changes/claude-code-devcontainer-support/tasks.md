@@ -22,8 +22,8 @@
 
 ## 4. Documentation
 
-- [ ] 4.1 Add a Claude Code section to `docs/development.md` (sign in inside the container, what the committed permissions allow, per-project volume and how to remove it, invoking the upgrade skill) and a pointer in `AGENTS.md`; verify the links resolve and `pre-commit run --all-files` passes
-- [ ] 4.2 Update `docs/status.md` for the change; verify `pre-commit run --all-files` passes
+- [x] 4.1 Add a Claude Code section to `docs/development.md` (sign in inside the container, what the committed permissions allow, per-project volume and how to remove it, invoking the upgrade skill) and a pointer in `AGENTS.md`; verify the links resolve and `pre-commit run --all-files` passes
+- [x] 4.2 Update `docs/status.md` for the change; verify `pre-commit run --all-files` passes
 
 ## 5. Integration check
 
