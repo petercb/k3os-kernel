@@ -157,6 +157,8 @@ these rules when deciding a value:
 | Enterprise hardware (RAID controllers, proprietary NICs, mainframe) | Disable (`n`) |
 | Legacy hardware (ISA, PCMCIA, old bus standards) | Disable (`n`) |
 | Hardware requiring non-standard userspace (Android binder, etc.) | Disable (`n`) |
+| Human interface devices (vendor HID drivers: keyboards, mice, gamepads, handhelds). Nodes run headless; at most a generic USB keyboard and monitor are attached for troubleshooting, which the generic HID drivers cover | Disable (`n`), even where the reference has `m` |
+| Laptop and handheld platform drivers (vendor laptop/hotkey/EC drivers). Not a target deployment | Disable (`n`), even where the reference has `m` |
 | Kubernetes primitives (cgroups v2, namespaces, overlayfs, netfilter) | Always enable (`y`) |
 | Container networking (VXLAN, bridge, IPTables/NFTables) | Always enable (`y`) |
 | Target SBC hardware drivers (V3D GPU, MMC, USB OTG) | Follow reference or existing annotations |
