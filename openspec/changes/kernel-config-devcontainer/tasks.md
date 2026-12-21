@@ -9,8 +9,8 @@
 
 ## 2. `validate-annotations.sh` (renamed from `configmod.sh`)
 
-- [ ] 2.1 `git mv files/configmod.sh files/validate-annotations.sh`; update the `Dockerfile` `COPY`/`CMD` to `/validate-annotations.sh` and the references in `AGENTS.md`; verify `grep -rn configmod.sh` finds no stale references outside `docs/specs/` and `docker build --target configmod` succeeds
-- [ ] 2.2 Copy workspace annotations into the in-container tree before running when `/root/project` is mounted; verify an edit made in the workspace after the image build is what `updateconfigs` validates
+- [x] 2.1 `git mv files/configmod.sh files/validate-annotations.sh`; update the `Dockerfile` `COPY`/`CMD` to `/validate-annotations.sh` and the references in `AGENTS.md`; verify `grep -rn configmod.sh` finds no stale references outside `docs/specs/` and `docker build --target configmod` succeeds
+- [x] 2.2 Copy workspace annotations into the in-container tree before running when `/root/project` is mounted; verify an edit made in the workspace after the image build is what `updateconfigs` validates
 - [ ] 2.3 After every run (success and failure) strip compiler-specific entries and copy annotations back to the workspace; verify a failing run keeps the workspace edits (not the baked copy) and a passing run writes back normalised content
 - [ ] 2.4 Add `NONINTERACTIVE=1`, feeding `yes ""` via redirection from a process substitution (no pipeline); verify a clean run exits 0 under `set -o pipefail` callers and that no prompt blocks; verify `kernel-config.sh edit` still works and persists edits
 - [ ] 2.5 Run `shellcheck` on the script and verify the known-good current annotations exit 0; verify a deliberately broken annotation exits non-zero with make output visible, then restore the file with `git checkout`

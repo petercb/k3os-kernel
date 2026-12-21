@@ -125,7 +125,7 @@ FROM builder AS configmod
 
 ENV CONFIGMODE=update
 
-COPY --chmod=+x files/configmod.sh /configmod.sh
+COPY --chmod=+x files/validate-annotations.sh /validate-annotations.sh
 
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
@@ -138,7 +138,7 @@ EOF
 
 WORKDIR "${KERNEL_WORK}"
 
-CMD ["/configmod.sh"]
+CMD ["/validate-annotations.sh"]
 
 
 ############################################################
