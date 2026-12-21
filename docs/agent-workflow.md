@@ -119,6 +119,30 @@ upstream, or a quoted string for string and integer options.
 Re-run step 3 and repeat step 4 until the script exits 0. Then rebuild and
 boot-test as usual (`./local-build.sh`, see `AGENTS.md`).
 
+## Interpreting the results
+
+Check these before putting anything on the review list; each one was a wrong
+conclusion in a real upgrade run:
+
+- **Build numbers restart with each upstream kernel version.** `7.3.0-10.10`
+  is newer than `7.0.0-14.14`. A lower build number is not a downgrade; confirm
+  the tag exists (`upgrade-kernel.sh` does) and the kernel `Makefile`
+  `VERSION`/`PATCHLEVEL` in the container is what you asked for.
+- **A policy of `-` means the symbol is not set in the generated config**, not
+  that it was removed or turned off by the validator. Find out which: read the
+  symbol's `Kconfig` entry in `/usr/src/linux` (inside the container). Either a
+  dependency is disabled (for example `SECURITY_LANDLOCK_LOG` depends on
+  `SECURITY_LANDLOCK`, which K3OS sets to `n`), the symbol no longer exists
+  upstream, or it is a new dependent entry. None of these is a regression by
+  itself.
+- **`(NEW)` prompts in the output are options that just became visible.** The
+  run takes the default (usually `N`) and records it. These are the real
+  decisions: compare each with the reference config and the scope rules, and
+  list the ones that need a human.
+- **Report what the run actually changed.** Use the change summary printed at
+  the end of the validator, not memory, and do not say an entry was "kept" if
+  `git diff` shows it changed.
+
 ## K3OS hardware scope rules
 
 The kernel targets **commodity x86-64 hardware and ARM64 single-board

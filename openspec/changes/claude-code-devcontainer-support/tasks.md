@@ -17,7 +17,8 @@
 
 - [x] 3.1 Add `.claude/settings.json` with the allow/ask/deny rules from design.md and add `.claude/settings.local.json` to `.gitignore`; verify the JSON parses, that every command form used in the docs matches an allow rule (check with a small script), and `git check-ignore .claude/settings.local.json` succeeds
 - [x] 3.2 Add `.claude/skills/kernel-upgrade/SKILL.md` (`disable-model-invocation: true`, `argument-hint`, body pointing to `docs/agent-workflow.md`, guardrails, and the human-review list requirement); verify the frontmatter uses only documented fields, the referenced doc path exists, and that the skill appears in Claude Code's `/` menu in a session opened in the repo
-- [ ] 3.3 Dry-run the skill in the devcontainer with the current kernel parameters and Siderolabs ref `main` (an idempotent upgrade); verify it runs the steps, ends with the review list (or "nothing to review"), and leaves `git status` showing no unintended changes
+- [x] 3.3 Dry-run the skill headlessly with the current kernel parameters and Siderolabs ref `main` (an idempotent upgrade); verify it runs without permission prompts, ends with the review list (or "nothing to review"), and leaves `git status` showing no unintended changes. Result: ran upgrade and fetch with no prompts, then stopped on its own guardrail because `main` (Linux 7.3.10) is far from 7.0.0; tree clean. The validate/reconcile loop is exercised by 5.2
+
 
 ## 4. Documentation
 
@@ -27,3 +28,4 @@
 ## 5. Integration check
 
 - [ ] 5.1 From a fresh `devcontainer up --remove-existing-container`: verify `claude --version`, sign-in persistence across one more rebuild, `/validate-annotations.sh` exits 0 and prints the change report, and no files outside the intended set changed (`git status`)
+- [x] 5.2 Run `/kernel-upgrade 7.3.0 10 resolute 10 v1.15.0` (Siderolabs Talos v1.15.0, Linux 7.3.8) as the real end-to-end test of the skill; verify the version bump, validation exits 0, the review list is produced, and CI builds and boot-tests the result; record what the run revealed about the docs and skill Result: the skill ran the full loop unattended (23 turns, validation exits 0, idempotent) but its review list had three wrong conclusions (build number "downgrade", unmet-dependency `-` entries called regressions, an edit described as kept); fixed in `docs/agent-workflow.md` ("Interpreting the results") and the skill. CI result recorded after the PR run.

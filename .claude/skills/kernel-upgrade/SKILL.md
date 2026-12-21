@@ -27,6 +27,11 @@ Guardrails:
   tag does not exist, or the reference kernel version is far from the target.
 - Never edit generated `.config` files and never commit `CONFIG_CC_*` entries.
 - Do not commit or push unless the user asks.
+- Before listing anything as a regression, find out why it changed: read the
+  symbol's `Kconfig` entry in the container (see "Interpreting the results" in
+  `docs/agent-workflow.md`). Build numbers restart per kernel version, a `-`
+  policy is usually an unmet dependency, and only `(NEW)` options are real decisions.
+- Describe the diff from `git diff` and the validator's change summary, not from memory.
 
 Finish with a **Needs human review** list. Include every option that had no
 reference entry and unclear scope, and every option you decided against the
