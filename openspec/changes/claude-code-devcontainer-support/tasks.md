@@ -15,8 +15,8 @@
 
 ## 3. Claude Code project config
 
-- [ ] 3.1 Add `.claude/settings.json` with the allow/ask/deny rules from design.md and add `.claude/settings.local.json` to `.gitignore`; verify the JSON parses, that every command form used in the docs matches an allow rule (check with a small script), and `git check-ignore .claude/settings.local.json` succeeds
-- [ ] 3.2 Add `.claude/skills/kernel-upgrade/SKILL.md` (`disable-model-invocation: true`, `argument-hint`, body pointing to `docs/agent-workflow.md`, guardrails, and the human-review list requirement); verify the frontmatter uses only documented fields, the referenced doc path exists, and that the skill appears in Claude Code's `/` menu in a session opened in the repo
+- [x] 3.1 Add `.claude/settings.json` with the allow/ask/deny rules from design.md and add `.claude/settings.local.json` to `.gitignore`; verify the JSON parses, that every command form used in the docs matches an allow rule (check with a small script), and `git check-ignore .claude/settings.local.json` succeeds
+- [x] 3.2 Add `.claude/skills/kernel-upgrade/SKILL.md` (`disable-model-invocation: true`, `argument-hint`, body pointing to `docs/agent-workflow.md`, guardrails, and the human-review list requirement); verify the frontmatter uses only documented fields, the referenced doc path exists, and that the skill appears in Claude Code's `/` menu in a session opened in the repo
 - [ ] 3.3 Dry-run the skill in the devcontainer with the current kernel parameters and Siderolabs ref `main` (an idempotent upgrade); verify it runs the steps, ends with the review list (or "nothing to review"), and leaves `git status` showing no unintended changes
 
 ## 4. Documentation

@@ -6,3 +6,6 @@ test-results/
 qemu.log
 tmp/
 fw-selector/fw-selector
+
+# Claude Code local overrides
+.claude/settings.local.json
