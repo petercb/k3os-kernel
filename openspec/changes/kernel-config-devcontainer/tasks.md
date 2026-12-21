@@ -27,8 +27,8 @@
 - [x] 4.2 Check tag `Ubuntu-<kernel_version>-<ubuntu_build>.<abi_version>` via `git ls-remote` on the Launchpad repo before any write; verify a nonexistent version leaves `.circleci/config.yml` unchanged
 - [x] 4.3 Update the four parameters in place with a targeted edit (not `yq -i`, which reformats the file) and print old → new summary plus the fetch-reference-configs reminder; verify running with current values yields no `git diff` on `.circleci/config.yml`
 - [x] 4.4 `chmod +x` and run `shellcheck` on the script; verify it passes
-- [ ] 4.5 Remove the default values of `UBUNTU_NAME`, `KERNEL_VERSION`, `UBUNTU_BUILD`, `UBUNTU_FLAVOUR`, `ABI_VERSION` in the `Dockerfile`, add a fail-fast check in the `base` stage, and update `AGENTS.md` (build parameters and bump instructions); verify a build missing one arg fails naming it, a full-arg `docker build --target configmod` succeeds, and `local-build.sh` still works
-- [ ] 4.6 Verify no kernel version is hardcoded anywhere except `.circleci/config.yml` (`grep` for the current version and build numbers outside it, excluding `docs/specs/` and `openspec/`)
+- [x] 4.5 Remove the default values of `UBUNTU_NAME`, `KERNEL_VERSION`, `UBUNTU_BUILD`, `UBUNTU_FLAVOUR`, `ABI_VERSION` in the `Dockerfile`, add a fail-fast check in the `base` stage, and update `AGENTS.md` (build parameters and bump instructions); verify a build missing one arg fails naming it, a full-arg `docker build --target configmod` succeeds, and `local-build.sh`, `kernel-config.sh` and the CircleCI `extra_build_args` each pass all five args (checked by inspection; a full kernel compile is not run)
+- [x] 4.6 Verify no kernel version is hardcoded anywhere except `.circleci/config.yml` (`grep` for the current version and build numbers outside it, excluding `docs/specs/` and `openspec/`)
 
 ## 5. `docs/agent-workflow.md`
 

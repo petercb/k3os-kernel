@@ -1,18 +1,20 @@
 # syntax=docker/dockerfile:1
 # hadolint global ignore=DL3008
 
-ARG UBUNTU_NAME=resolute
-ARG KERNEL_VERSION="7.0.0"
-ARG UBUNTU_BUILD="14"
-ARG UBUNTU_FLAVOUR="generic"
-ARG ABI_VERSION="14"
+# Kernel build parameters have no defaults: .circleci/config.yml is the single
+# source of truth (see envvars). Missing values fail the build early.
+ARG UBUNTU_NAME
+ARG KERNEL_VERSION
+ARG UBUNTU_BUILD
+ARG UBUNTU_FLAVOUR
+ARG ABI_VERSION
 ARG KERNEL_FULL_VERSION="${KERNEL_VERSION}-${UBUNTU_BUILD}.${ABI_VERSION}"
 ARG KERNEL_FLAVOUR="k3os"
 ARG KVER="${KERNEL_VERSION}-${UBUNTU_BUILD}-${KERNEL_FLAVOUR}"
 ARG KERNEL_WORK="/usr/src/linux"
 
 ############################################################
-FROM ubuntu:${UBUNTU_NAME} AS base
+FROM ubuntu:${UBUNTU_NAME:?UBUNTU_NAME_build_arg_is_required} AS base
 ############################################################
 
 ARG TARGETARCH
@@ -25,6 +27,11 @@ ARG KERNEL_FULL_VERSION
 ARG KERNEL_FLAVOUR
 ARG KVER
 ARG KERNEL_WORK
+
+RUN : "${KERNEL_VERSION:?KERNEL_VERSION build arg is required}" \
+      "${UBUNTU_BUILD:?UBUNTU_BUILD build arg is required}" \
+      "${UBUNTU_FLAVOUR:?UBUNTU_FLAVOUR build arg is required}" \
+      "${ABI_VERSION:?ABI_VERSION build arg is required}"
 
 ENV TARGETARCH=${TARGETARCH}
 ENV KERNEL_FULL_VERSION=${KERNEL_FULL_VERSION}
