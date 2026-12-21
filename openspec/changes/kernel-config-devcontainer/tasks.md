@@ -33,14 +33,14 @@
 
 ## 5. `docs/agent-workflow.md`
 
-- [ ] 5.1 Document the five-step workflow with an example invocation per script, using `NONINTERACTIVE=1 /validate-annotations.sh` for validation; verify each documented command runs as written
-- [ ] 5.2 Document the hardware scope rules table and note the Siderolabs ref comes from upgrade task instructions and is not stored in config; verify the table covers every category in the agent-annotation-workflow spec
-- [ ] 5.3 Update `docs/status.md` for this feature and verify `pre-commit run --all-files` passes
+- [x] 5.1 Document the five-step workflow with an example invocation per script, using `NONINTERACTIVE=1 /validate-annotations.sh` for validation; verify each documented command runs as written
+- [x] 5.2 Document the hardware scope rules table and note the Siderolabs ref comes from upgrade task instructions and is not stored in config; verify the table covers every category in the agent-annotation-workflow spec
+- [x] 5.3 Update `docs/status.md` for this feature and verify `pre-commit run --all-files` passes
 
 ## 6. Integration smoke test
 
-- [ ] 6.1 Build `docker build --target configmod` with args from `envvars` and verify it succeeds
-- [ ] 6.2 Run the full flow (upgrade with current values, fetch `main`, `NONINTERACTIVE=1 /validate-annotations.sh`) inside the devcontainer and verify exit 0 and no unintended diffs
+- [x] 6.1 Build `docker build --target configmod` with args from `envvars` and verify it succeeds
+- [x] 6.2 Run the full flow (upgrade with current values, fetch `main`, `NONINTERACTIVE=1 /validate-annotations.sh`) inside the devcontainer and verify exit 0 and no unintended diffs
 
 ## Workflow follow-up
 
