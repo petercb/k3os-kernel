@@ -17,9 +17,9 @@
 
 ## 3. `scripts/fetch-reference-configs.sh`
 
-- [ ] 3.1 Create the script with exactly-one-argument validation; verify no-arg run prints usage and exits non-zero
-- [ ] 3.2 Fetch `kernel/build/config-amd64` and `config-arm64` from `siderolabs/pkgs` at the ref with `curl --fail` into `tmp/ref-config-*`, printing URLs and kernel header lines; verify with ref `main` that both files exist with a kernel config header
-- [ ] 3.3 `chmod +x`, run `shellcheck`, and verify a bogus ref exits non-zero
+- [x] 3.1 Create the script with exactly-one-argument validation; verify no-arg run prints usage and exits non-zero
+- [x] 3.2 Fetch `kernel/build/config-amd64` and `config-arm64` from `siderolabs/pkgs` at the ref with `curl --fail` into `tmp/ref-config-*`, printing URLs and kernel header lines; verify with ref `main` that both files exist with a kernel config header
+- [x] 3.3 `chmod +x`, run `shellcheck`, and verify a bogus ref exits non-zero
 
 ## 4. `scripts/upgrade-kernel.sh`
 
