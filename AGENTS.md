@@ -35,6 +35,7 @@ gofumpt -w .
 
 ## Conventions
 
-- Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:` …); main branch is `master`. Semantic-release derives versions from commit messages; use `[ci skip]` for docs-only commits.
+- Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:` …); main branch is `master`. Semantic-release derives versions from commit messages.
+- `[ci skip]` is only for branches whose changes are docs/specs only, for example a branch that adds a spec without implementing it. On a feature branch that mixes docs and code, do not use it in any commit, including docs-only ones, so CI always runs against the final tree. CircleCI skips the pipeline for a push whose head commit message contains the marker anywhere, even in text that merely mentions it, so avoid writing it in commit messages on such branches.
 - Project docs live in `docs/` (`status.md`, `technical.md`, `PRD.md`, `unit_testing_guideline.md`) and task tracking in `tasks/`; update `docs/status.md` when completing a task.
 - `tmp/` and `dist/` are scratch/output and gitignored.
