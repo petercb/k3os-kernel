@@ -18,7 +18,17 @@ edit → validate → read result → edit needs no human input.
   ```
 
 The repository is bind-mounted at `/root/project` inside the container, so
-`tmp/` and `overlay/` are shared with the host.
+`tmp/` and `overlay/` are shared with the host. See [development.md](development.md)
+for the human IDE flow.
+
+An agent can run in either place:
+
+- **On the host**: use `devcontainer exec --workspace-folder . <command>` for
+  container commands (as in the steps below) and run the `scripts/` directly.
+- **Inside the container** (e.g. an IDE terminal): run `/validate-annotations.sh`
+  directly, and `scripts/fetch-reference-configs.sh` works too. `scripts/upgrade-kernel.sh`
+  needs `yq`, which is only on the host, and the container must be rebuilt
+  afterwards, so run it (and the rebuild) from a host terminal.
 
 ## Step 1: Upgrade the kernel version
 

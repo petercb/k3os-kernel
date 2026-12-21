@@ -11,6 +11,22 @@ Custom Ubuntu-based Linux kernel (currently 7.0, Ubuntu "resolute") for K3OS, bu
 pre-commit run --all-files       # shellcheck, yamllint, codespell, circleci config validate, annotations check
 ```
 
+Kernel config work (annotations) runs in the `configmod` devcontainer (`.devcontainer/`); see `docs/development.md` and `docs/agent-workflow.md`:
+
+```bash
+# Inside the devcontainer (cwd /root/project; git is available):
+NONINTERACTIVE=1 /validate-annotations.sh      # exit 0 = clean; output says what to fix
+# From the host (no shell inside the container needed):
+devcontainer up --workspace-folder .
+devcontainer exec --workspace-folder . env NONINTERACTIVE=1 /validate-annotations.sh
+scripts/upgrade-kernel.sh <kernel_version> <ubuntu_build> <ubuntu_name> <abi_version>
+scripts/fetch-reference-configs.sh <siderolabs-ref>   # -> tmp/ref-config-{amd64,arm64}
+```
+
+- Validation reads and rewrites `overlay/debian.k3os/config/annotations` in place; review with `git diff`. Never commit `CONFIG_CC_*` entries.
+- `./kernel-config.sh edit` (interactive TUI) must run from a host terminal, not the devcontainer.
+- Full kernel builds (`./local-build.sh`) run on the host, not in the devcontainer.
+
 Go tools (`fw-selector/`, `u-root-init/`) are **separate Go modules** — run Go commands inside each directory:
 
 ```bash

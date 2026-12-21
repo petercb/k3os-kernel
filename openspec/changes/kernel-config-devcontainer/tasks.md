@@ -37,6 +37,7 @@
 - [x] 5.1 Document the five-step workflow with an example invocation per script, using `NONINTERACTIVE=1 /validate-annotations.sh` for validation; verify each documented command runs as written
 - [x] 5.2 Document the hardware scope rules table and note the Siderolabs ref comes from upgrade task instructions and is not stored in config; verify the table covers every category in the agent-annotation-workflow spec
 - [x] 5.3 Update `docs/status.md` for this feature and verify `pre-commit run --all-files` passes
+- [x] 5.4 Document the macOS/IDE devcontainer flow for humans (`docs/development.md`, linked from `README.md`) and agents (`AGENTS.md`, `docs/agent-workflow.md`); verify each documented container command runs, and that the doc states which scripts need the host
 
 ## 6. Integration smoke test
 

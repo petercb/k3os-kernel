@@ -51,3 +51,14 @@ The existing `kernel-config.sh` script SHALL continue to work unchanged for inte
 #### Scenario: Interactive edit from host
 - **WHEN** a developer runs `kernel-config.sh edit` on the host
 - **THEN** the interactive TUI opens exactly as before the devcontainer was added
+
+### Requirement: Documented IDE workflow
+The repository SHALL document, for both human developers and agents, how to use the devcontainer from a VS Code-style IDE on macOS: prerequisites, opening the container, running validation, and which steps (interactive editing, kernel upgrade, full builds) run on the host instead.
+
+#### Scenario: Human developer onboarding
+- **WHEN** a developer reads `docs/development.md`, linked from `README.md`
+- **THEN** they can open the project in the container and validate annotations without other instructions
+
+#### Scenario: Agent discovery
+- **WHEN** an agent reads `AGENTS.md`
+- **THEN** it finds the commands to validate annotations from inside the container and from the host, and the host-only steps
