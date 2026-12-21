@@ -31,6 +31,13 @@ The devcontainer SHALL set `CONFIGMODE=update` by default and SHALL NOT run `/va
 - **WHEN** `/validate-annotations.sh` is run with no arguments inside the devcontainer
 - **THEN** it executes `updateconfigs`
 
+### Requirement: Git available in the devcontainer
+The devcontainer image SHALL include `git` and SHALL allow it to operate on the mounted workspace, so editor integrations such as VS Code and VSCodium work.
+
+#### Scenario: Git works on the workspace
+- **WHEN** `git status` is run in `/root/project` inside the devcontainer
+- **THEN** it reports the repository status without a missing-command or ownership error
+
 ### Requirement: Host architecture by default
 The devcontainer SHALL target the host machine's architecture (`amd64` or `arm64`) by default.
 

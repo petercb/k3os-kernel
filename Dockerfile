@@ -140,7 +140,10 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     apt-get update
     apt-get install -y --no-install-recommends \
         gcc-aarch64-linux-gnu \
-        gcc-x86-64-linux-gnu
+        gcc-x86-64-linux-gnu \
+        git
+    # The workspace bind mount is owned by the host user; let root use git on it
+    git config --system --add safe.directory /root/project
 EOF
 
 WORKDIR "${KERNEL_WORK}"

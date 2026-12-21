@@ -6,6 +6,7 @@
 - [x] 1.2 Write `.devcontainer/initialize.sh`, wired as `initializeCommand`, that sources `envvars` and builds the Dockerfile `configmod` target for the host arch with the five build args, tagging `k3os-kernel-configmod:devcontainer` (env exports from `initializeCommand` do not reach `${localEnv}`, and a compose devcontainer hits a buildx bake entitlement error); verify `shellcheck` passes and the build args used match `.circleci/config.yml`
 - [x] 1.3 Verify opening the devcontainer drops into bash at `/root/project` without running `/validate-annotations.sh`
 - [x] 1.4 Verify `kernel-config.sh edit` is unchanged (`git diff` shows no change to it) and still starts the TUI from the host
+- [x] 1.5 Install `git` in the `configmod` stage and mark `/root/project` as a safe directory; verify `git status` works in `/root/project` via `devcontainer exec`
 
 ## 2. `validate-annotations.sh` (renamed from `configmod.sh`)
 
