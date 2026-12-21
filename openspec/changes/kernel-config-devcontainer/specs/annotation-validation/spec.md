@@ -13,6 +13,10 @@ The system SHALL provide a self-describing validation command, `/validate-annota
 - **WHEN** `/validate-annotations.sh` is run inside the devcontainer
 - **THEN** `updateconfigs` is executed
 
+#### Scenario: Run from the workspace directory
+- **WHEN** `/validate-annotations.sh` is run from the devcontainer's working directory (`/root/project`) rather than the kernel source tree
+- **THEN** it still validates the annotations and does not fail on missing paths
+
 #### Scenario: Interactive edit mode still supported
 - **WHEN** the image is run with `CONFIGMODE=edit`, as `kernel-config.sh` does
 - **THEN** `editconfigs` runs as before

@@ -18,6 +18,10 @@
 # Symbols whose value depends on the host toolchain rather than on annotations
 COMPILER_SYMBOLS="CONFIG_(CC_CAN_LINK(_STATIC)?|CC_VERSION_TEXT|CC_HAS_MARCH_NATIVE|X86_NATIVE_CPU)"
 
+# Run from the kernel source tree whatever the caller's working directory is
+# (the devcontainer opens in /root/project)
+cd "${KERNEL_WORK:-/usr/src/linux}" || exit 1
+
 FLAVOUR="${KERNEL_FLAVOUR:-k3os}"
 TREE_ANNOTATIONS="debian.${FLAVOUR}/config/annotations"
 WORKSPACE_ANNOTATIONS="/root/project/overlay/debian.${FLAVOUR}/config/annotations"

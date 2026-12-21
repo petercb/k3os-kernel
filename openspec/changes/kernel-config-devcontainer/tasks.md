@@ -14,6 +14,7 @@
 - [x] 2.3 After every run (success and failure) strip compiler-specific entries and copy annotations back to the workspace; verify a failing run keeps the workspace edits (not the baked copy) and a passing run writes back normalised content
 - [x] 2.4 Add `NONINTERACTIVE=1`, feeding `yes ""` via redirection from a process substitution (no pipeline); verify a clean run exits 0 under `set -o pipefail` callers and that no prompt blocks; verify `kernel-config.sh edit` still works and persists edits
 - [x] 2.5 Run `shellcheck` on the script and verify the known-good current annotations exit 0 (compiler-dependent check-config symbols are ignored, see design); verify a deliberately broken annotation exits non-zero with make output visible, then restore the file with `git checkout`
+- [x] 2.6 Make the script `cd` to `${KERNEL_WORK}` before running; verify `NONINTERACTIVE=1 /validate-annotations.sh` run from `/root/project` via `devcontainer exec` exits 0
 
 ## 3. `scripts/fetch-reference-configs.sh`
 
