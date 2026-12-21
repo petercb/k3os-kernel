@@ -33,6 +33,7 @@ When `NONINTERACTIVE=1` is set, the validation command SHALL answer every intera
 
 ### Requirement: Exit status reflects outcome
 The validation command SHALL exit 0 when `updateconfigs` succeeds and SHALL exit non-zero when it fails, without suppressing the make output, so the failure reason is visible to the caller.
+Check-config differences that are only compiler-dependent symbols SHALL NOT count as failure.
 
 #### Scenario: Clean annotations
 - **WHEN** `updateconfigs` completes successfully
@@ -41,6 +42,14 @@ The validation command SHALL exit 0 when `updateconfigs` succeeds and SHALL exit
 #### Scenario: Failing annotations
 - **WHEN** `updateconfigs` fails
 - **THEN** the command exits non-zero and the full make output is available on stdout/stderr
+
+#### Scenario: Only compiler-dependent differences
+- **WHEN** `updateconfigs` fails and the only check-config differences are the host-toolchain-dependent symbols `CONFIG_CC_CAN_LINK`, `CONFIG_CC_CAN_LINK_STATIC`, `CONFIG_CC_VERSION_TEXT`, `CONFIG_CC_HAS_MARCH_NATIVE` and `CONFIG_X86_NATIVE_CPU`
+- **THEN** the command prints a note that they were ignored and exits 0
+
+#### Scenario: Compiler-dependent differences alongside real ones
+- **WHEN** `updateconfigs` fails with those symbols and any other check-config difference or error
+- **THEN** the command exits non-zero
 
 ### Requirement: Annotations written back to workspace
 After every run, successful or failed, the command SHALL write the resulting annotations, including removal of compiler-specific entries, to `overlay/debian.k3os/config/annotations` in the mounted workspace, and SHALL NOT replace the workspace file with an older copy.
