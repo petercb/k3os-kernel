@@ -98,13 +98,15 @@ jobs:
             cat dist/k3os-firmware-list-${TARGETARCH}.txt
       - store_test_results:
           path: test-results
-      - docker/push:
-          image: ${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}
-          registry: ${REGISTRY}
-          tag: ${IMAGE_TAG},latest
+      # Only tagged builds publish: branch builds must not overwrite :latest,
+      # which is also the cache source for the next build
       - when:
           condition: << pipeline.git.tag >>
           steps:
+            - docker/push:
+                image: ${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}
+                registry: ${REGISTRY}
+                tag: ${IMAGE_TAG},latest
             - push-artifacts
 
 
