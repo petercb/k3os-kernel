@@ -32,6 +32,7 @@ Guardrails:
   `docs/agent-workflow.md`). Build numbers restart per kernel version, a `-`
   policy is usually an unmet dependency, and only `(NEW)` options are real decisions.
 - Describe the diff from `git diff` and the validator's change summary, not from memory.
+- If the boot test or the Kconfig shows a deprecation notice for an enabled option, apply "Deprecated options" in `docs/agent-workflow.md`: disable it unless K3OS uses it, add a note, and list needed ones for review.
 
 Finish with a **Needs human review** list. Include every option that had no
 reference entry and unclear scope, and every option you decided against the

@@ -149,6 +149,45 @@ conclusion in a real upgrade run:
   the end of the validator, not memory, and do not say an entry was "kept" if
   `git diff` shows it changed.
 
+## Deprecated options
+
+When the kernel itself marks an option as deprecated, disable it instead of
+waiting for upstream to remove it, unless K3OS uses it. This is an exception to
+"container networking is always enabled", and only for netfilter options that
+Kubernetes and the supported container networking do not use.
+
+- **Find them.** Two places: the Kconfig prompt text, for example
+  `grep -rniE "tristate .*deprecated|bool .*deprecated" --include='Kconfig*' net`
+  in `/usr/src/linux` inside the container, then check each one in the effective
+  config, which the kernel's annotations tool prints for one architecture (copy
+  your workspace file into the tree first, as the validator does):
+
+  ```bash
+  cd /usr/src/linux
+  cp /root/project/overlay/debian.k3os/config/annotations debian.k3os/config/annotations
+  debian/scripts/misc/annotations --file debian.k3os/config/annotations \
+      --arch amd64 --flavour k3os --export | grep -E "CONFIG_NF_CONNTRACK_PPTP[= ]"
+  ```
+
+  The other place is the boot log, with
+  `grep -iE "deprecated|scheduled (for removal|to be removed)"` on the QEMU output.
+- **Decide.** Unused: set `n` on both architectures and add
+  `note<'deprecated upstream, unused by K3OS'>`. Still needed: leave it enabled
+  and put it on the human review list with the reason and the announced removal
+  date.
+- **Dependents.** Hidden symbols that only the disabled option selected (for
+  example `NF_CT_PROTO_GRE` and `NF_NAT_PPTP` under `NF_CONNTRACK_PPTP`) are
+  rewritten by the validator; do not edit them by hand. When it changes an
+  option's value it overwrites the note with `note<'TODO: update note'>`, so
+  replace that with a real reason.
+- **Removal is not an emergency.** When upstream finally removes a symbol, the
+  validator rewrites its entry to `-` (as it did for `OPENVSWITCH_VXLAN` in 7.3);
+  nothing breaks. Disabling early only removes the warning and the image size.
+
+Done for 7.3: the PPTP conntrack helper and NAT, and the `dccp` match, are off.
+`NETFILTER_XT_TARGET_NOTRACK` is also labelled deprecated but is only an alias of
+the CT target K3OS needs, so it stays.
+
 ## Known boot noise
 
 The QEMU boot test prints the whole kernel log. These lines appeared on a clean
@@ -158,10 +197,6 @@ The QEMU boot test prints the whole kernel log. These lines appeared on a clean
 - `rv: Missing ext_sched_class, monitors may not work.` An upstream quirk of the
   runtime-verification deadline monitor (a kallsyms lookup fails). It does not
   depend on our annotations and only affects those optional monitors.
-- `The pptp conntrack helper is scheduled for removal.` and `The DCCP match is
-  deprecated and scheduled to be removed in 2027.` The options are still
-  enabled, as in the Talos reference. Check these symbols on future upgrades,
-  because they will break the build or the boot test once upstream removes them.
 - `Some driver init banners are missing compared with an older boot` (for example
   sdhci, dw_mmc, netem). Usually upstream dropped the message, not the driver.
   Confirm with the annotation value and the reference config before assuming a
@@ -191,7 +226,7 @@ these rules when deciding a value:
 | Human interface devices (vendor HID drivers: keyboards, mice, gamepads, handhelds). Nodes run headless; at most a generic USB keyboard and monitor are attached for troubleshooting, which the generic HID drivers cover | Disable (`n`), even where the reference has `m` |
 | Laptop and handheld platform drivers (vendor laptop/hotkey/EC drivers). Not a target deployment | Disable (`n`), even where the reference has `m` |
 | Kubernetes primitives (cgroups v2, namespaces, overlayfs, netfilter) | Always enable (`y`) |
-| Container networking (VXLAN, bridge, IPTables/NFTables) | Always enable (`y`) |
+| Container networking (VXLAN, bridge, IPTables/NFTables) | Always enable (`y`), except deprecated netfilter options K3OS does not use (see Deprecated options) |
 | Target SBC hardware drivers (V3D GPU, MMC, USB OTG) | Follow reference or existing annotations |
 | New options with no reference entry and unclear scope | Use the reference config value; flag for human review |
 

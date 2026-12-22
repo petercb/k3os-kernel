@@ -7,8 +7,8 @@
 
 ## 2. Guidance
 
-- [ ] 2.1 Add a "Deprecated options" section to `docs/agent-workflow.md` describing the rule (disable unless used, add a note, flag the needed ones for review, how to find deprecated options: Kconfig prompts and boot notices), and remove the pptp/DCCP bullet from "Known boot noise"; verify `pre-commit run --all-files` passes and the section links and wording match the new requirement
-- [ ] 2.2 Add one line to `.claude/skills/kernel-upgrade/SKILL.md` pointing at the deprecated-options guidance; verify the frontmatter is unchanged and the skill still appears in a headless session's slash command list
+- [x] 2.1 Add a "Deprecated options" section to `docs/agent-workflow.md` describing the rule (disable unless used, add a note, flag the needed ones for review, how to find deprecated options: Kconfig prompts and boot notices), and remove the pptp/DCCP bullet from "Known boot noise"; verify `pre-commit run --all-files` passes and the section links and wording match the new requirement
+- [x] 2.2 Add one line to `.claude/skills/kernel-upgrade/SKILL.md` pointing at the deprecated-options guidance; verify the frontmatter is unchanged and the skill still appears in a headless session's slash command list
 
 ## 3. Verification
 
