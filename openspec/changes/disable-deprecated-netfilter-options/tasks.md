@@ -12,4 +12,4 @@
 
 ## 3. Verification
 
-- [ ] 3.1 Push the branch and let CircleCI build and boot-test both architectures; verify both pass and that the boot log no longer contains the pptp or DCCP deprecation notices (fetch step 106 with `circleci job output get <job> --step-num 106`)
+- [x] 3.1 Push the branch and let CircleCI build and boot-test both architectures; verify both pass and that the boot log no longer contains the pptp or DCCP deprecation notices (fetch step 106 with `circleci job output get <job> --step-num 106`)
