@@ -3,10 +3,18 @@
   // Builds the Dockerfile `configmod` target with args from .circleci/config.yml
   "initializeCommand": ".devcontainer/initialize.sh",
   "image": "k3os-kernel-configmod:devcontainer",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
   "workspaceMount": "source=${localWorkspaceFolder},target=/root/project,type=bind",
   "workspaceFolder": "/root/project",
   "containerEnv": {
-    "CONFIGMODE": "update"
+    "CONFIGMODE": "update",
+    "CLAUDE_CONFIG_DIR": "/root/.claude"
   },
+  "mounts": [
+    "source=${localWorkspaceFolderBasename}-claude-config,target=/root/.claude,type=volume"
+  ],
   "remoteUser": "root"
 }

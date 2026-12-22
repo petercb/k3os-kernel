@@ -9,10 +9,10 @@ orbs:
 parameters:
   kernel_version:
     type: string
-    default: "7.0.0"
+    default: "7.3.0"
   ubuntu_build:
     type: string
-    default: "14"
+    default: "10"
   ubuntu_flavour:
     type: string
     default: "generic"
@@ -21,7 +21,7 @@ parameters:
     default: "resolute"
   abi_version:
     type: string
-    default: "14"
+    default: "10"
 
 commands:
   push-artifacts:

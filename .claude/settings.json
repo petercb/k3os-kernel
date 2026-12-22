@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/validate-annotations.sh*)",
+      "Bash(NONINTERACTIVE=1 /validate-annotations.sh*)",
+      "Bash(devcontainer up --workspace-folder . *)",
+      "Bash(devcontainer exec --workspace-folder . *validate-annotations.sh*)",
+      "Bash(scripts/fetch-reference-configs.sh *)",
+      "Bash(scripts/upgrade-kernel.sh *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)"
+    ],
+    "ask": [
+      "Bash(git push*)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

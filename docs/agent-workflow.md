@@ -67,10 +67,10 @@ version matches (or is close to) the one you are upgrading to.
 ## Step 3: Initial validation run
 
 ```bash
-devcontainer exec --workspace-folder . env NONINTERACTIVE=1 /validate-annotations.sh
+devcontainer exec --workspace-folder . /validate-annotations.sh
 ```
 
-Inside the devcontainer shell this is just `NONINTERACTIVE=1 /validate-annotations.sh`.
+Inside the devcontainer shell this is just `/validate-annotations.sh`.
 
 - Exit 0: annotations are clean. Done.
 - Non-zero: the full output is printed. Look for `check-config:` lines (the
@@ -82,8 +82,13 @@ Notes on the script's behaviour:
   the image, and writes the result back to
   `overlay/debian.k3os/config/annotations` after every run (compiler-specific
   entries removed). Review the result with `git diff`.
-- `NONINTERACTIVE=1` answers every Kconfig prompt with its default. If a
-  non-default value is wanted, set it in the annotations instead.
+- The run never prompts and never reads standard input (upstream
+  `updateconfigs` is non-interactive), so it works without a TTY.
+  `NONINTERACTIVE=1` is still accepted but has no effect. If a non-default
+  value is wanted, set it in the annotations.
+- It ends with a summary of what the run changed in the annotations file
+  (symbols added, removed or modified, or "none"), also when it fails. Edits you
+  made before the run are not in that summary; use `git diff` for those.
 - Differences in `CONFIG_CC_CAN_LINK*`, `CONFIG_CC_VERSION_TEXT`,
   `CONFIG_CC_HAS_MARCH_NATIVE` and `CONFIG_X86_NATIVE_CPU` depend on the host
   toolchain, not on the annotations. If they are the only differences the
@@ -114,6 +119,36 @@ upstream, or a quoted string for string and integer options.
 Re-run step 3 and repeat step 4 until the script exits 0. Then rebuild and
 boot-test as usual (`./local-build.sh`, see `AGENTS.md`).
 
+If the boot test fails with `Missing config CONFIG_X`, the symbol was usually
+renamed or folded into another one (for example `CONFIG_CRYPTO_GHASH` became
+`CONFIG_CRYPTO_LIB_GF128HASH` in 7.3). Check the reference configs and the
+kernel `Kconfig`, then update the check in `u-root-init/main.go` (or the
+per-arch files) rather than re-enabling a symbol that no longer exists.
+
+## Interpreting the results
+
+Check these before putting anything on the review list; each one was a wrong
+conclusion in a real upgrade run:
+
+- **Build numbers restart with each upstream kernel version.** `7.3.0-10.10`
+  is newer than `7.0.0-14.14`. A lower build number is not a downgrade; confirm
+  the tag exists (`upgrade-kernel.sh` does) and the kernel `Makefile`
+  `VERSION`/`PATCHLEVEL` in the container is what you asked for.
+- **A policy of `-` means the symbol is not set in the generated config**, not
+  that it was removed or turned off by the validator. Find out which: read the
+  symbol's `Kconfig` entry in `/usr/src/linux` (inside the container). Either a
+  dependency is disabled (for example `SECURITY_LANDLOCK_LOG` depends on
+  `SECURITY_LANDLOCK`, which K3OS sets to `n`), the symbol no longer exists
+  upstream, or it is a new dependent entry. None of these is a regression by
+  itself.
+- **`(NEW)` prompts in the output are options that just became visible.** The
+  run takes the default (usually `N`) and records it. These are the real
+  decisions: compare each with the reference config and the scope rules, and
+  list the ones that need a human.
+- **Report what the run actually changed.** Use the change summary printed at
+  the end of the validator, not memory, and do not say an entry was "kept" if
+  `git diff` shows it changed.
+
 ## K3OS hardware scope rules
 
 The kernel targets **commodity x86-64 hardware and ARM64 single-board
@@ -128,6 +163,8 @@ these rules when deciding a value:
 | Enterprise hardware (RAID controllers, proprietary NICs, mainframe) | Disable (`n`) |
 | Legacy hardware (ISA, PCMCIA, old bus standards) | Disable (`n`) |
 | Hardware requiring non-standard userspace (Android binder, etc.) | Disable (`n`) |
+| Human interface devices (vendor HID drivers: keyboards, mice, gamepads, handhelds). Nodes run headless; at most a generic USB keyboard and monitor are attached for troubleshooting, which the generic HID drivers cover | Disable (`n`), even where the reference has `m` |
+| Laptop and handheld platform drivers (vendor laptop/hotkey/EC drivers). Not a target deployment | Disable (`n`), even where the reference has `m` |
 | Kubernetes primitives (cgroups v2, namespaces, overlayfs, netfilter) | Always enable (`y`) |
 | Container networking (VXLAN, bridge, IPTables/NFTables) | Always enable (`y`) |
 | Target SBC hardware drivers (V3D GPU, MMC, USB OTG) | Follow reference or existing annotations |
