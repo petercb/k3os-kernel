@@ -149,6 +149,31 @@ conclusion in a real upgrade run:
   the end of the validator, not memory, and do not say an entry was "kept" if
   `git diff` shows it changed.
 
+## Known boot noise
+
+The QEMU boot test prints the whole kernel log. These lines appeared on a clean
+7.3.0 boot (both architectures) and are not failures. Anything else matching
+`warn|error|fail|taint|oops|call trace` is worth a look:
+
+- `rv: Missing ext_sched_class, monitors may not work.` An upstream quirk of the
+  runtime-verification deadline monitor (a kallsyms lookup fails). It does not
+  depend on our annotations and only affects those optional monitors.
+- `The pptp conntrack helper is scheduled for removal.` and `The DCCP match is
+  deprecated and scheduled to be removed in 2027.` The options are still
+  enabled, as in the Talos reference. Check these symbols on future upgrades,
+  because they will break the build or the boot test once upstream removes them.
+- `Some driver init banners are missing compared with an older boot` (for example
+  sdhci, dw_mmc, netem). Usually upstream dropped the message, not the driver.
+  Confirm with the annotation value and the reference config before assuming a
+  config was lost.
+- `virt/tdx: TDX not supported by the host platform`, `kvm_amd: PMU virtualization
+  is disabled`, `efi: UEFI not found` and the audit, ACPI and IOMMU lines are
+  properties of the emulated machine.
+
+QEMU only exercises virtual hardware. Raspberry Pi and Rockchip drivers (for
+example the DW MMC controller) are never probed by CI, so check a changed
+annotation for them against the reference config instead.
+
 ## K3OS hardware scope rules
 
 The kernel targets **commodity x86-64 hardware and ARM64 single-board
