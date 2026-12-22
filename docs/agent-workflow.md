@@ -119,6 +119,12 @@ upstream, or a quoted string for string and integer options.
 Re-run step 3 and repeat step 4 until the script exits 0. Then rebuild and
 boot-test as usual (`./local-build.sh`, see `AGENTS.md`).
 
+If the boot test fails with `Missing config CONFIG_X`, the symbol was usually
+renamed or folded into another one (for example `CONFIG_CRYPTO_GHASH` became
+`CONFIG_CRYPTO_LIB_GF128HASH` in 7.3). Check the reference configs and the
+kernel `Kconfig`, then update the check in `u-root-init/main.go` (or the
+per-arch files) rather than re-enabling a symbol that no longer exists.
+
 ## Interpreting the results
 
 Check these before putting anything on the review list; each one was a wrong

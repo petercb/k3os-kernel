@@ -129,7 +129,7 @@ var (
 		{Name: "Authenticated Encryption Support", Config: "CONFIG_CRYPTO_AEAD", Allowed: []string{"y"}},
 		{Name: "GCM Support", Config: "CONFIG_CRYPTO_GCM", Allowed: []string{"y"}},
 		{Name: "Sequence Number IV Support", Config: "CONFIG_CRYPTO_SEQIV", Allowed: []string{"y"}},
-		{Name: "GHASH Support", Config: "CONFIG_CRYPTO_GHASH", Allowed: []string{"y"}},
+		{Name: "GHASH Support", Config: "CONFIG_CRYPTO_LIB_GF128HASH", Allowed: []string{"y"}},
 		{Name: "Transformation (XFRM) Support", Config: "CONFIG_XFRM", Allowed: []string{"y"}},
 		{Name: "XFRM User Interface Support", Config: "CONFIG_XFRM_USER", Allowed: []string{"y"}},
 		{Name: "XFRM Algorithm Support", Config: "CONFIG_XFRM_ALGO", Allowed: []string{"y"}},
