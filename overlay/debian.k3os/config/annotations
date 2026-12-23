@@ -261,6 +261,9 @@ CONFIG_MTD_ONENAND_VERIFY_WRITE                 note<'TODO: update note'>
 CONFIG_MTD_RAW_NAND                             policy<{'amd64': '-', 'arm64': 'n'}>
 CONFIG_MTD_RAW_NAND                             note<'boot essential on arm'>
 
+CONFIG_NETFILTER_XT_MATCH_DCCP                  policy<{'amd64': 'n', 'arm64': 'n'}>
+CONFIG_NETFILTER_XT_MATCH_DCCP                  note<'deprecated upstream, unused by K3OS'>
+
 CONFIG_NETWORK_PHY_TIMESTAMPING                 policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_NETWORK_PHY_TIMESTAMPING                 note<'LP:1785816'>
 
@@ -272,6 +275,12 @@ CONFIG_NET_DROP_MONITOR                         note<'LP #1660634'>
 
 CONFIG_NET_VENDOR_EMULEX                        policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_NET_VENDOR_EMULEX                        note<'TODO: update note'>
+
+CONFIG_NF_CONNTRACK_PPTP                        policy<{'amd64': 'n', 'arm64': 'n'}>
+CONFIG_NF_CONNTRACK_PPTP                        note<'deprecated upstream, unused by K3OS'>
+
+CONFIG_NF_NAT_PPTP                              policy<{'amd64': '-', 'arm64': '-'}>
+CONFIG_NF_NAT_PPTP                              note<'follows NF_CONNTRACK_PPTP, deprecated upstream, unused by K3OS'>
 
 CONFIG_NOP_USB_XCEIV                            policy<{'amd64': 'n', 'arm64': 'y'}>
 CONFIG_NOP_USB_XCEIV                            note<'boot essential on omap/highbank'>
@@ -7190,7 +7199,6 @@ CONFIG_NETFILTER_XT_MATCH_CONNLIMIT             policy<{'amd64': 'y', 'arm64': '
 CONFIG_NETFILTER_XT_MATCH_CONNMARK              policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NETFILTER_XT_MATCH_CONNTRACK             policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NETFILTER_XT_MATCH_CPU                   policy<{'amd64': 'y', 'arm64': 'y'}>
-CONFIG_NETFILTER_XT_MATCH_DCCP                  policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NETFILTER_XT_MATCH_DEVGROUP              policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NETFILTER_XT_MATCH_DSCP                  policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NETFILTER_XT_MATCH_ECN                   policy<{'amd64': 'y', 'arm64': 'y'}>
@@ -7643,7 +7651,6 @@ CONFIG_NF_CONNTRACK_FTP                         policy<{'amd64': 'y', 'arm64': '
 CONFIG_NF_CONNTRACK_H323                        policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_NF_CONNTRACK_IRC                         policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_NF_CONNTRACK_NETBIOS_NS                  policy<{'amd64': 'y', 'arm64': 'y'}>
-CONFIG_NF_CONNTRACK_PPTP                        policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NF_CONNTRACK_PROCFS                      policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NF_CONNTRACK_SANE                        policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NF_CONNTRACK_SIP                         policy<{'amd64': 'y', 'arm64': 'y'}>
@@ -7653,6 +7660,7 @@ CONFIG_NF_CT_NETLINK                            policy<{'amd64': 'y', 'arm64': '
 CONFIG_NF_CT_NETLINK_HELPER                     policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_NF_CT_NETLINK_TIMEOUT                    policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_NF_CT_PROTO_DCCP                         policy<{'amd64': '-', 'arm64': '-'}>
+CONFIG_NF_CT_PROTO_GRE                          policy<{'amd64': '-', 'arm64': '-'}>
 CONFIG_NF_CT_PROTO_SCTP                         policy<{'amd64': 'n', 'arm64': 'n'}>
 CONFIG_NF_CT_PROTO_UDPLITE                      policy<{'amd64': '-', 'arm64': '-'}>
 CONFIG_NF_DEFRAG_IPV4                           policy<{'amd64': 'y', 'arm64': 'y'}>
@@ -7674,7 +7682,6 @@ CONFIG_NF_NAT_AMANDA                            policy<{'amd64': '-', 'arm64': '
 CONFIG_NF_NAT_FTP                               policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NF_NAT_H323                              policy<{'amd64': '-', 'arm64': '-'}>
 CONFIG_NF_NAT_IRC                               policy<{'amd64': '-', 'arm64': '-'}>
-CONFIG_NF_NAT_PPTP                              policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NF_NAT_SIP                               policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NF_NAT_SNMP_BASIC                        policy<{'amd64': 'y', 'arm64': 'y'}>
 CONFIG_NF_NAT_TFTP                              policy<{'amd64': 'y', 'arm64': 'y'}>
