@@ -103,11 +103,30 @@ jobs:
       - when:
           condition: << pipeline.git.tag >>
           steps:
-            - docker/push:
-                image: ${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}
-                registry: ${REGISTRY}
-                tag: ${IMAGE_TAG},latest
+            # Upload release assets first so a registry failure does not
+            # leave the release without them
             - push-artifacts
+            # Both arch jobs push shared layers to the same repo at once, and
+            # ghcr.io can reject a manifest with "unknown blob" while the other
+            # job's upload of that blob is still in flight. Retry with backoff.
+            - run:
+                name: Docker push (with retry)
+                command: |
+                  IMAGE="${REGISTRY}/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}"
+                  max_attempts=5
+                  for tag in "${IMAGE_TAG}" latest; do
+                    attempt=1
+                    until docker push "${IMAGE}:${tag}"; do
+                      if [ "${attempt}" -ge "${max_attempts}" ]; then
+                        echo "docker push ${IMAGE}:${tag} failed after ${attempt} attempts" >&2
+                        exit 1
+                      fi
+                      delay=$((attempt * 15))
+                      echo "docker push ${IMAGE}:${tag} failed (attempt ${attempt}/${max_attempts}), retrying in ${delay}s" >&2
+                      sleep "${delay}"
+                      attempt=$((attempt + 1))
+                    done
+                  done
 
 
   draft-release:
