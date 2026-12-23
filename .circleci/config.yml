@@ -24,6 +24,30 @@ parameters:
     default: "10"
 
 commands:
+  # Defines retry() in $BASH_ENV so later steps can use it.
+  # retry <cmd...> runs cmd up to 5 times with linear backoff (15s, 30s, 45s,
+  # 60s) and returns non-zero if the last attempt fails.
+  setup-retry:
+    steps:
+      - run:
+          name: Define retry helper
+          command: |
+            cat >> "$BASH_ENV" \<<'EOF'
+            retry() {
+              local max_attempts=5 attempt=1 delay
+              until "$@"; do
+                if [ "${attempt}" -ge "${max_attempts}" ]; then
+                  echo "'$*' failed after ${attempt} attempts" >&2
+                  return 1
+                fi
+                delay=$((attempt * 15))
+                echo "'$*' failed (attempt ${attempt}/${max_attempts}), retrying in ${delay}s" >&2
+                sleep "${delay}"
+                attempt=$((attempt + 1))
+              done
+            }
+            EOF
+
   push-artifacts:
     steps:
       - github/setup:
@@ -69,8 +93,10 @@ jobs:
       - docker/build:
           image: ${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}
           registry: ${REGISTRY}
-          tag: ${IMAGE_TAG},latest
+          tag: ${IMAGE_TAG}
           use_buildkit: true
+          # :latest is a multi-arch manifest list (see publish-manifest);
+          # BuildKit reads the inline cache from its per-arch images
           cache_from: ${REGISTRY}/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}:latest
           extra_build_args: >-
             --build-arg BUILDKIT_INLINE_CACHE=1
@@ -98,35 +124,75 @@ jobs:
             cat dist/k3os-firmware-list-${TARGETARCH}.txt
       - store_test_results:
           path: test-results
-      # Only tagged builds publish: branch builds must not overwrite :latest,
-      # which is also the cache source for the next build
+      # Only tagged builds publish, and only the per-arch tag. The shared
+      # version and :latest tags are manifest lists made by publish-manifest
+      # once both arches have pushed.
       - when:
           condition: << pipeline.git.tag >>
           steps:
             # Upload release assets first so a registry failure does not
             # leave the release without them
             - push-artifacts
+            - setup-retry
             # Both arch jobs push shared layers to the same repo at once, and
             # ghcr.io can reject a manifest with "unknown blob" while the other
             # job's upload of that blob is still in flight. Retry with backoff.
             - run:
                 name: Docker push (with retry)
                 command: |
-                  IMAGE="${REGISTRY}/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}"
-                  max_attempts=5
-                  for tag in "${IMAGE_TAG}" latest; do
-                    attempt=1
-                    until docker push "${IMAGE}:${tag}"; do
-                      if [ "${attempt}" -ge "${max_attempts}" ]; then
-                        echo "docker push ${IMAGE}:${tag} failed after ${attempt} attempts" >&2
-                        exit 1
-                      fi
-                      delay=$((attempt * 15))
-                      echo "docker push ${IMAGE}:${tag} failed (attempt ${attempt}/${max_attempts}), retrying in ${delay}s" >&2
-                      sleep "${delay}"
-                      attempt=$((attempt + 1))
-                    done
-                  done
+                  retry docker push "${REGISTRY}/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}:${IMAGE_TAG}"
+
+  # Stitch the per-arch release images into multi-arch manifest lists for
+  # the version tag and :latest. docker manifest talks to the registry
+  # directly, so no Docker daemon (setup_remote_docker) is needed.
+  publish-manifest:
+    docker:
+      - image: cimg/base:current
+    resource_class: small
+    environment:
+      REGISTRY: ghcr.io
+    steps:
+      - docker/check:
+          docker_password: GITHUB_TOKEN
+          docker_username: CIRCLE_PROJECT_USERNAME
+          registry: ${REGISTRY}
+      - setup-retry
+      - run:
+          name: Publish multi-arch manifests
+          command: |
+            IMAGE="${REGISTRY}/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}"
+            # Same sanitizing as IMAGE_TAG in the build job
+            VERSION="${CIRCLE_TAG//\//-}"
+            SOURCES=("${IMAGE}:${VERSION}-amd64" "${IMAGE}:${VERSION}-arm64")
+
+            for src in "${SOURCES[@]}"; do
+              if ! docker manifest inspect "${src}" > /dev/null; then
+                echo "Source image ${src} not found in the registry" >&2
+                exit 1
+              fi
+            done
+
+            publish() {
+              # --amend lets a retry reuse a list left by a failed attempt;
+              # --purge drops the local copy so inspect reads the registry
+              docker manifest create --amend "$1" "${SOURCES[@]}" &&
+                docker manifest push --purge "$1"
+            }
+
+            for tag in "${VERSION}" latest; do
+              retry publish "${IMAGE}:${tag}"
+            done
+
+            for tag in "${VERSION}" latest; do
+              echo "Checking ${IMAGE}:${tag}"
+              docker manifest inspect "${IMAGE}:${tag}" | tee manifest.json
+              jq -e '[.manifests[].platform.architecture] as $a
+                | ($a | index("amd64")) != null and ($a | index("arm64")) != null' \
+                manifest.json > /dev/null || {
+                echo "${IMAGE}:${tag} is missing an amd64 or arm64 entry" >&2
+                exit 1
+              }
+            done
 
 
   draft-release:
@@ -192,4 +258,11 @@ workflows:
       - build:
           <<: *arm64-build
           name: ARM64 release build
+          filters: *filter-tags
+      - publish-manifest:
+          name: Publish multi-arch manifest
+          context: github
+          requires:
+            - AMD64 release build
+            - ARM64 release build
           filters: *filter-tags
